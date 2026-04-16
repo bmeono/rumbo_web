@@ -1,3 +1,6 @@
+// ============================================================
+//  src/pages/tours/Tours.jsx
+// ============================================================
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Search, MapPin, Users, Clock, DollarSign, Filter, Star, Lock, AlertTriangle, Check } from "lucide-react";

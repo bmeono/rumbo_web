@@ -1,3 +1,6 @@
+// ============================================================
+//  src/pages/tours/TourForm.jsx
+// ============================================================
 import { useState, useEffect, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ChevronLeft, Image, MapPin, Users, DollarSign, Clock, Car, Upload, X, Plus, Check, Bus, Star, Search, Info } from "lucide-react";

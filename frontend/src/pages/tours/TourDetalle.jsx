@@ -1,3 +1,6 @@
+// ============================================================
+//  src/pages/tours/TourDetalle.jsx
+// ============================================================
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ChevronLeft, MapPin, Users, Clock, Car, DollarSign, Phone, Mail, Globe, Calendar, Check, X, Edit, Trash2, AlertCircle, Star, ArrowRight } from "lucide-react";

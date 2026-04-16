@@ -9,6 +9,11 @@ from middlewares.auth_middleware import login_requerido, solo_agencia_o_admin
 solicitudes_bp = Blueprint("solicitudes_tour", __name__)
 
 
+# ============================================================================
+# GUARDA - Crear nueva solicitud de tour
+# Tabla: solicitudes_tour
+# Stored Procedure: sp_solicitudes_crear
+# ============================================================================
 @solicitudes_bp.route("/", methods=["POST"])
 def crear_solicitud():
     from database.connection import ejecutar_query, ejecutar_sp
@@ -107,6 +112,11 @@ def crear_solicitud():
         return error(f"Error al crear solicitud: {str(e)}", 500)
 
 
+# ============================================================================
+# CONSULTA - Listar solicitudes de un tour específico
+# Tabla: solicitudes_tour (JOIN con tours_agencia)
+# Stored Procedure: sp_solicitudes_por_tour
+# ============================================================================
 @solicitudes_bp.route("/tour/<int:tour_id>", methods=["GET"])
 @login_requerido
 def listar_por_tour(tour_id):
@@ -125,6 +135,11 @@ def listar_por_tour(tour_id):
     return ok(result)
 
 
+# ============================================================================
+# CONSULTA - Listar mis solicitudes (para usuario o agencia)
+# Tabla: solicitudes_tour (JOIN con tours_agencia)
+# Stored Procedure: sp_solicitudes_por_agencia o sp_solicitudes_por_usuario
+# ============================================================================
 @solicitudes_bp.route("/mis-solicitudes", methods=["GET"])
 @login_requerido
 def mis_solicitudes():
@@ -171,6 +186,11 @@ def mis_solicitudes():
     return ok(result)
 
 
+# ============================================================================
+# ACTUALIZA - Actualizar estado de una solicitud (pendiente/confirmado/cancelado)
+# Tabla: solicitudes_tour (campo: estado, notas_agencia)
+# Stored Procedure: sp_solicitudes_actualizar_estado
+# ============================================================================
 @solicitudes_bp.route("/<int:id>/estado", methods=["PUT"])
 @login_requerido
 @solo_agencia_o_admin

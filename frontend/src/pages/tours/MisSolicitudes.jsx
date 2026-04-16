@@ -1,3 +1,6 @@
+// ============================================================
+//  src/pages/tours/MisSolicitudes.jsx
+// ============================================================
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Clock, Check, X, MapPin, Calendar, Users, MessageCircle } from "lucide-react";

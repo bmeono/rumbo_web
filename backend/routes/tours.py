@@ -39,6 +39,11 @@ def obtener(id):
     return ok(result[0] if result else None)
 
 
+# ============================================================================
+# GUARDA - Crear nuevo tour en la base de datos
+# Tabla: tours_agencia
+# Stored Procedure: sp_tours_crear
+# ============================================================================
 @tours_bp.route("/", methods=["POST"])
 @login_requerido
 @solo_agencia_o_admin
@@ -51,6 +56,7 @@ def crear():
     print(f"[tours/crear] body={body}")
 
     try:
+        # GUARDA: Ejecuta el stored procedure para crear el tour en la tabla tours_agencia
         result = ejecutar_sp(
             "sp_tours_crear",
             [
@@ -96,6 +102,11 @@ def crear():
         return error(f"Error al crear tour: {str(e)}", 500)
 
 
+# ============================================================================
+# ACTUALIZA - Actualizar un tour existente
+# Tabla: tours_agencia
+# Stored Procedure: sp_tours_actualizar
+# ============================================================================
 @tours_bp.route("/<int:id>", methods=["PUT"])
 @login_requerido
 @solo_agencia_o_admin
@@ -147,6 +158,11 @@ def actualizar(id):
     return ok(None, "Tour actualizado")
 
 
+# ============================================================================
+# ACTUALIZA - Desactivar (cerrar) un tour para que no aparezca en la lista pública
+# Tabla: tours_agencia (campo: cerrado = 1)
+# Stored Procedure: sp_tours_cerrar
+# ============================================================================
 @tours_bp.route("/<int:id>/cerrar", methods=["POST"])
 @login_requerido
 @solo_agencia_o_admin
@@ -164,6 +180,11 @@ def cerrar_tour(id):
     return ok(None, "Tour cerrado")
 
 
+# ============================================================================
+# ACTUALIZA - Reactivar (abrir) un tour para que aparezca en la lista pública
+# Tabla: tours_agencia (campo: cerrado = 0)
+# Stored Procedure: sp_tours_reabrir
+# ============================================================================
 @tours_bp.route("/<int:id>/reabrir", methods=["POST"])
 @login_requerido
 @solo_agencia_o_admin
@@ -181,6 +202,11 @@ def reabrir_tour(id):
     return ok(None, "Tour reopened")
 
 
+# ============================================================================
+# ELIMINA - Eliminación lógica (soft delete) de un tour
+# Tabla: tours_agencia (campo: activo = 0)
+# Stored Procedure: sp_tours_eliminar
+# ============================================================================
 @tours_bp.route("/<int:id>", methods=["DELETE"])
 @login_requerido
 @solo_agencia_o_admin

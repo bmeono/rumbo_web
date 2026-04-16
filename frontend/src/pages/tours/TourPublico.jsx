@@ -1,3 +1,6 @@
+// ============================================================
+//  src/pages/tours/TourPublico.jsx
+// ============================================================
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ChevronLeft, MapPin, Users, Clock, Car, DollarSign, Phone, Mail, Globe, Calendar, Check, AlertCircle, Send, User, Star, ArrowRight, AlertTriangle, Lock, Info, MessageCircle } from "lucide-react";

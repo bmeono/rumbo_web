@@ -1,3 +1,6 @@
+// ============================================================
+//  src/pages/Inicio.jsx
+// ============================================================
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Search, MapPin, Palette, Map, Star, X, Calendar } from "lucide-react";
